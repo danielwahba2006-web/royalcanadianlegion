@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#081521" />
+    <meta name="description" content="A source-grounded assistant for Royal Canadian Legion branch procedures and day-to-day work." />
+    <meta property="og:title" content="Legion Procedure Guide" />
+    <meta property="og:description" content="Answers grounded in branch procedures." />
+    <meta property="og:image" content="/og.png" />
+    <title>Legion Procedure Guide</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/assets/knowledge-base.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="Legion Procedure Guide">
+          <span class="poppy-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+          <span class="brand-copy">
+            <span class="eyebrow">Royal Canadian Legion · Branch operations</span>
+            <span class="brand-title">Procedure Guide</span>
+          </span>
+        </div>
+        <div class="top-actions">
+          <span class="status-pill"><span class="status-dot"></span><span id="assistant-status">Knowledge ready</span></span>
+          <button class="source-button" id="open-sources" type="button"><span class="source-icon" aria-hidden="true">▤</span> Sources</button>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <span class="kicker">SERVICE · REMEMBRANCE · SUPPORT</span>
+          <h1>Branch procedures,<br /><em>made easier to find.</em></h1>
+          <p>Ask about day-to-day work, responsibilities, checklists, and controls. Every answer is traced back to the branch materials.</p>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="chat-card" aria-label="Ask the procedure guide">
+          <div class="chat-heading">
+            <div>
+              <span class="mini-label">PRIVATE BRANCH ASSISTANT</span>
+              <h2>What can I help you find?</h2>
+            </div>
+            <span class="grounded-badge">● Source-grounded</span>
+          </div>
+
+          <div class="conversation" id="conversation" aria-live="polite"></div>
+          <div class="quick-questions" id="quick-questions" aria-label="Suggested questions"></div>
+
+          <form class="ask-form" id="ask-form">
+            <label for="procedure-question">Ask a question about branch procedures</label>
+            <div class="input-wrap">
+              <textarea id="procedure-question" placeholder="e.g. What do I do if a cash deposit does not balance?" rows="2" maxlength="1200"></textarea>
+              <button id="ask-button" type="submit" disabled aria-label="Ask question">↑</button>
+            </div>
+            <div class="form-meta">
+              <span>Press Enter to ask · Shift + Enter for a new line</span>
+              <span>Answers include source documents</span>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <footer>
+        <span>Legion Procedure Guide</span>
+        <p>Operational aid · Not a replacement for official policy or officer approval</p>
+      </footer>
+    </main>
+
+    <div class="drawer-backdrop" id="source-backdrop" role="presentation" hidden>
+      <aside class="source-drawer" role="dialog" aria-modal="true" aria-labelledby="source-title">
+        <div class="drawer-header">
+          <div><span class="mini-label">SOURCE MATERIALS</span><h2 id="source-title">Knowledge sources</h2></div>
+          <button type="button" id="close-sources" aria-label="Close sources">×</button>
+        </div>
+        <p class="drawer-intro">The assistant uses the Royal Canadian Legion materials to ground its answers and link you back to the relevant source.</p>
+        <div class="drawer-list" id="source-list"></div>
+        <a class="drawer-folder-link" id="folder-link" target="_blank" rel="noreferrer">View the complete Drive folder ↗</a>
+      </aside>
+    </div>
+  </body>
+</html>
